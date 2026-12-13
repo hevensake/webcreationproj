@@ -1,0 +1,2071 @@
+<!Doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#155eef">
+  <meta name="description" content="Polyglobe — a friendly place to learn languages.">
+  <title>Language Learning Site</title>
+  
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap');
+
+:root{
+  --blue:#155eef;
+  --blue2:#0b48c8;
+  --ink:#14213d;
+  --muted:#667085;
+  --line:#e7ecf4;
+  --pale:#f3f7ff;
+  --white:#fff;
+  --green:#07865b;
+  --shadow:0 18px 55px rgba(24,55,110,.09);
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:#fbfcff;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+
+button,input,select{
+  font:inherit;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.topbar{
+  height:76px;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 max(4vw,24px);
+  gap:24px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font:800 21px Manrope;
+}
+
+.brand-mark{
+  width:35px;
+  height:35px;
+  border-radius:11px;
+  background:var(--blue);
+  color:white;
+  display:grid;
+  place-items:center;
+}
+
+.topbar nav{
+  display:flex;
+  gap:23px;
+  color:#475467;
+  font-size:14px;
+}
+
+.topbar nav a:hover,.topbar nav a.active{
+  color:var(--blue);
+}
+
+.auth-actions,.user-menu{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.user-menu{
+  font-size:13px;
+}
+
+.btn{
+  border:0;
+  border-radius:11px;
+  padding:11px 16px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.btn-primary{
+  background:var(--blue);
+  color:#fff;
+  box-shadow:0 6px 15px #155eef25;
+}
+
+.btn-primary:hover{
+  background:var(--blue2);
+}
+
+.btn-light{
+  background:#eef4ff;
+  color:var(--blue);
+}
+
+.btn-outline{
+  background:#fff;
+  color:var(--blue);
+  border:1px solid #cbd9f5;
+}
+
+.full{
+  width:100%;
+}
+
+.mobile-menu{
+  display:none;
+  border:0;
+  background:white;
+  font-size:24px;
+}
+
+main{
+  min-height:65vh;
+}
+
+.container{
+  width:min(1120px,92%);
+  margin:auto;
+}
+
+.hero{
+  background:linear-gradient(120deg,#eff5ff,#fff 62%,#eaf2ff);
+  padding:72px 0 64px;
+  overflow:hidden;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:50px;
+}
+
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  color:var(--blue);
+  font-size:11px;
+  font-weight:800;
+}
+
+.hero h1{
+  font:800 clamp(38px,5vw,62px)/1.08 Manrope;
+  letter-spacing:-.045em;
+  margin:15px 0;
+}
+
+.hero h1 span{
+  color:var(--blue);
+}
+
+.lead{
+  color:#59677f;
+  font-size:17px;
+  line-height:1.7;
+  max-width:560px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:12px;
+  margin-top:27px;
+  flex-wrap:wrap;
+}
+
+.hero-art{
+  min-height:330px;
+  border-radius:30px;
+  background:linear-gradient(145deg,#dce9ff,#f4f8ff);
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.globe{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#fff,#bcd4ff 55%,#7eaaff);
+  box-shadow:inset -18px -15px 30px #477bd955,0 30px 55px #1c5be52a;
+  display:grid;
+  place-items:center;
+  font-size:100px;
+}
+
+.float-card{
+  position:absolute;
+  background:#fff;
+  border:1px solid #e7edfa;
+  border-radius:15px;
+  padding:12px 16px;
+  box-shadow:var(--shadow);
+  font-weight:700;
+  font-size:13px;
+}
+
+.float-one{
+  top:40px;
+  left:20px;
+}
+
+.float-two{
+  right:20px;
+  bottom:43px;
+}
+
+.section{
+  padding:58px 0;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.section h2,.page-title{
+  font:800 30px Manrope;
+  letter-spacing:-.03em;
+  margin:6px 0;
+}
+
+.muted{
+  color:var(--muted);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.card{background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 5px 18px #193b7210;
+}
+
+.card h3{
+  margin:8px 0;
+  font:700 17px Manrope;
+}
+
+.card p{
+  color:var(--muted);
+  line-height:1.55;
+  font-size:14px;
+}
+
+.language-card{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  cursor:pointer;
+  transition:.18s;
+}
+
+.language-card:hover{
+  transform:translateY(-3px);
+  border-color:#b9cdf8;
+  box-shadow:var(--shadow);
+}
+
+.flag{
+  font-size:28px;
+}
+
+.language-card .small{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.search{
+  width:100%;
+  border:1px solid #dce4f1;
+  border-radius:12px;
+  padding:14px 16px;
+  outline:0;
+  background:#fff;
+}
+
+.search:focus,input:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #155eef18;
+}
+
+.toolbar{
+  display:flex;
+  gap:12px;
+  margin:20px 0;
+}
+
+.toolbar>*{
+  flex:1;
+}
+
+.page{
+  padding:44px 0 70px;
+}
+
+.page-intro{
+  margin-bottom:28px;
+}
+
+.page-intro p{
+  color:var(--muted);
+}
+
+.lesson-list{
+  display:grid;
+  gap:12px;
+}
+
+.lesson{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.lesson-info{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.lesson-icon{
+  background:var(--pale);
+  width:44px;
+  height:44px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+}
+
+.pill{
+  font-size:11px;
+  font-weight:700;
+  border-radius:99px;
+  background:#eef4ff;
+  color:var(--blue);
+  padding:6px 10px;
+}
+
+.progress-track{
+  height:9px;
+  background:#edf1f7;
+  border-radius:99px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,#155eef,#6ea1ff);
+  border-radius:99px;
+}
+
+.dictionary-box{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.dictionary-result{
+  min-height:190px;
+}
+
+.word{
+  font:800 28px Manrope;
+}
+
+.definition{
+  line-height:1.7;
+  color:#475467;
+}
+
+.resource-card a{
+  color:var(--blue);
+  font-weight:700;
+  font-size:13px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.stat strong{
+  font:800 29px Manrope;
+  color:var(--blue);
+}
+
+.empty{
+  padding:35px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed #cbd5e1;
+  border-radius:16px;
+}
+
+.modal{
+  border:0;
+  border-radius:20px;
+  padding:30px;
+  width:min(420px,92vw);
+  box-shadow:0 25px 90px #102c5a45;
+}
+
+.modal::backdrop{
+  background:#10213d77;
+  backdrop-filter:blur(3px);
+}
+
+.modal form{
+  display:grid;
+  gap:14px;
+}
+
+.modal h2{
+  font:800 27px Manrope;
+  margin:0;
+}
+
+.modal label{
+  display:grid;
+  gap:7px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.modal input{
+  border:1px solid #dce4f1;
+  border-radius:10px;
+  padding:12px;
+}
+
+.modal-close{
+  position:absolute;
+  right:17px;
+  top:12px;
+  background:none;
+  border:0;
+  font-size:25px;
+  cursor:pointer;
+}
+
+.text-button{
+  background:none;
+  border:0;
+  color:var(--blue);
+  cursor:pointer;
+  font-weight:700;
+}
+
+.error{
+  color:#c12b35;
+  font-size:13px;
+  min-height:16px;
+}
+
+.hidden{
+  display:none!important;
+}
+
+footer{
+  background:#f2f6fd;
+  padding:30px 4%;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.footer-brand{
+  font:800 18px Manrope;
+  color:var(--ink);
+}
+
+@media(max-width:850px){
+  .topbar nav{
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    right:0;
+    background:#fff;
+    padding:18px 5%;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+  }
+  
+  .topbar nav.open{
+    display:flex;
+  }
+  
+  .mobile-menu{
+    display:block;
+  }
+  
+  .hero-grid{
+    grid-template-columns:1fr;
+  }
+  
+  .hero-art{
+    min-height:270px;
+  }
+  
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:580px){
+  .topbar{
+    padding:0 4%;
+    gap:8px;
+  }
+  
+  .brand{
+    font-size:18px;
+  }
+  
+  .auth-actions .btn{
+    padding:9px 10px;
+    font-size:12px;
+  }
+  
+  .hero{
+    padding:48px 0;
+  }
+  
+  .grid,.dictionary-box,.stats{
+    grid-template-columns:1fr;
+  }
+  
+  .section-head{
+    align-items:start;
+    flex-direction:column;
+  }
+  
+  .toolbar{
+    flex-direction:column;
+  }
+  
+  .hero-art{
+    min-height:230px;
+  }
+  
+  .globe{
+    width:160px;
+    height:160px;
+    font-size:75px;
+  }
+  
+  .float-one{
+    left:8px;
+  }
+  
+  .float-two{
+    right:8px;
+  }
+  
+  .lesson{
+    align-items:flex-start;
+  }
+  
+  .page{
+    padding-top:30px;
+  }
+}
+
+
+/* Animated login and registration panel */
+.auth-modal{
+  width:min(900px,96vw);
+  max-width:none;
+  max-height:94vh;
+  padding:0;
+  overflow:hidden;
+  background:transparent;
+  border:0;
+  border-radius:24px;
+}
+
+.auth-modal::backdrop{
+  background:rgba(12,24,48,.72);
+  backdrop-filter:blur(5px);
+}
+
+.auth-container{
+  position:relative;
+  width:100%;
+  height:min(580px,88vh);
+  min-height:540px;
+  overflow:hidden;
+  border:1px solid #b9c9e8;
+  border-radius:24px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 25px 80px rgba(10,30,70,.3);
+}
+
+.auth-form-box{
+  position:absolute;
+  top:0;
+  right:0;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:50%;
+  height:100%;
+  padding:34px;
+  color:var(--ink);
+  text-align:center;
+  background:#fff;
+  transition:right .6s ease-in-out 1.1s,visibility 0s 1s;
+}
+
+.auth-container.active .auth-form-box{
+  right:50%;
+}
+
+.auth-form-box.register{
+  visibility:hidden;
+}
+
+.auth-container.active .auth-form-box.register{
+  visibility:visible;
+}
+
+.auth-form-box form{
+  width:100%;
+}
+
+.auth-form-box h2{
+  margin:0 0 18px;
+  color:var(--ink);
+  font:800 30px Manrope,sans-serif;
+}
+
+.auth-input-box{
+  position:relative;
+  margin:13px 0;
+}
+
+.auth-input-box input{
+  width:100%;
+  padding:13px 15px;
+  border:1px solid #d4deef;
+  border-radius:10px;
+  outline:0;
+  background:#f7f9fd;
+  color:var(--ink);
+}
+
+.auth-input-box input:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #155eef18;
+}
+
+.auth-form-box .btn{
+  min-height:46px;
+}
+
+.auth-message{
+  min-height:18px;
+  margin:8px 0;
+  color:#c12b35;
+  font-size:13px;
+  font-weight:600;
+}
+
+.auth-forgot{
+  display:block;
+  margin:0 0 12px;
+  color:var(--blue);
+  text-align:right;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.auth-toggle-box{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.auth-toggle-box::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-250%;
+  z-index:2;
+  width:300%;
+  height:100%;
+  border-radius:150px;
+  background:linear-gradient(135deg,#155eef,#0b48c8);
+  transition:left 1.6s ease-in-out;
+}
+
+.auth-container.active .auth-toggle-box::before{
+  left:50%;
+}
+
+.auth-toggle-panel{
+  position:absolute;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:50%;
+  height:100%;
+  padding:24px;
+  color:#fff;
+  text-align:center;
+  transition:all .6s ease-in-out;
+}
+
+.auth-toggle-panel h2{
+  margin:0 0 12px;
+  color:#fff;
+  font:800 30px Manrope,sans-serif;
+}
+
+.auth-toggle-panel p{
+  margin:0 0 20px;
+  color:#e5edff;
+}
+
+.auth-toggle-panel.left{
+  left:0;
+  transition-delay:1.1s;
+}
+
+.auth-container.active .auth-toggle-panel.left{
+  left:-50%;
+  transition-delay:.5s;
+}
+
+.auth-toggle-panel.right{
+  right:-50%;
+  transition-delay:.5s;
+}
+
+.auth-container.active .auth-toggle-panel.right{
+  right:0;
+  transition-delay:1.1s;
+}
+
+.auth-toggle-panel .btn{
+  width:150px;
+  color:#fff;
+  border:2px solid rgba(255,255,255,.85);
+  background:transparent;
+  box-shadow:none;
+}
+
+.auth-toggle-panel .btn:hover{
+  background:#fff;
+  color:var(--blue);
+}
+
+.auth-close{
+  position:absolute;
+  top:10px;
+  right:13px;
+  z-index:5;
+  width:35px;
+  height:35px;
+  border:0;
+  border-radius:50%;
+  background:#eef4ff;
+  color:var(--ink);
+  font-size:24px;
+  cursor:pointer;
+}
+
+.auth-hint{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+@media(max-width:650px){
+  .auth-modal{width:96vw}
+  .auth-container{height:min(720px,92vh);min-height:620px}
+  .auth-form-box{
+    top:auto;
+    right:0;
+    bottom:0;
+    width:100%;
+    height:70%;
+    padding:22px;
+    transition:bottom .6s ease-in-out 1.1s,visibility 0s 1s;
+  }
+  
+  .auth-container.active .auth-form-box{
+    right:0;
+    bottom:30%;
+  }
+  
+  .auth-form-box h2{
+    font-size:25px;
+    margin-bottom:12px;
+  }
+  
+  .auth-input-box{
+    margin:10px 0;
+  }
+  
+  .auth-toggle-box::before{
+    top:-270%;
+    left:0;
+    width:100%;
+    height:300%;
+    border-radius:20vw;
+    transition:top 1.6s ease-in-out;
+  }
+  
+  .auth-container.active .auth-toggle-box::before{
+    top:70%;
+    left:0;
+  }
+  
+  .auth-toggle-panel{
+    width:100%;
+    height:30%;
+    padding:16px;
+  }
+  
+  .auth-toggle-panel h2{
+    font-size:24px;
+    margin-bottom:6px;
+  }
+  
+  .auth-toggle-panel p{
+    margin-bottom:10px;
+    font-size:13px;
+  }
+  
+  .auth-toggle-panel.left{
+    top:0;
+  }
+  
+  .auth-container.active .auth-toggle-panel.left{
+    top:-30%;
+    left:0;
+  }
+  
+  .auth-toggle-panel.right{
+    right:0;
+    bottom:-30%;
+  }
+  .auth-container.active .auth-toggle-panel.right{
+    right:0;
+    bottom:0;
+  }
+  .auth-toggle-panel .btn{
+    height:38px;
+    min-height:38px;
+    padding:7px 14px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Language learning home">
+        <span class="brand-mark">GL</span>
+        <span>GlobaLingua</span>
+      </a>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+      <nav id="mainNav">
+        <a href="#home" data-route>Home</a>
+        <a href="#languages" data-route>Languages</a>
+        <a href="#learn" data-route>Learning path</a>
+        <a href="#dictionary" data-route>Dictionary</a>
+        <a href="#resources" data-route>Resources</a>
+        <a href="#progress" data-route>My progress</a>
+      </nav>
+      <div class="auth-actions" id="authActions">
+        <button class="btn btn-light" id="loginBtn">Log in</button>
+        <button class="btn btn-primary" id="signupBtn">Sign up</button>
+      </div>
+      <div class="user-menu hidden" id="userMenu">
+        <span id="userLabel"></span>
+        <button class="btn btn-light" id="logoutBtn">Log out</button>
+      </div>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <footer>
+      <div class="footer-brand">🌐 GlobaLingua</div>
+      <p>Learn languages with curiosity. Built as an original learning platform.</p>
+      <small>© <span id="year"></span> GlobaLingua </small>
+    </footer>
+  </div>
+  <dialog id="authDialog" class="modal auth-modal" aria-label="Login and registration">
+    <div class="auth-container" id="authContainer">
+      <button type="button" class="auth-close" id="closeAuth" aria-label="Close login">×</button>
+
+      <section class="auth-form-box login">
+        <form id="authLoginForm">
+          <p class="eyebrow">YOUR LEARNING SPACE</p>
+          <h2>Welcome Back!</h2>
+          <div class="auth-input-box">
+            <input id="loginIdentifier" type="text" placeholder="Email or username"
+                   autocomplete="username" required>
+          </div>
+          <div class="auth-input-box">
+            <input id="loginPassword" type="password" placeholder="Password"
+                   autocomplete="current-password" required>
+          </div>
+          <a class="auth-forgot" id="forgotPassword">Forgot Password?</a>
+          <p id="loginMessage" class="auth-message" role="status" aria-live="polite"></p>
+          <button class="btn btn-primary full" type="submit">Log in</button>
+          <p class="auth-hint">Your account is saved locally in this browser.</p>
+        </form>
+      </section>
+
+      <section class="auth-form-box register">
+        <form id="authRegisterForm">
+          <p class="eyebrow">START YOUR JOURNEY</p>
+          <h2>Create Account</h2>
+          <div class="auth-input-box">
+            <input id="registerUsername" type="text" placeholder="Username"
+                   minlength="3" maxlength="30" autocomplete="username" required>
+          </div>
+          <div class="auth-input-box">
+            <input id="registerEmail" type="email" placeholder="Email"
+                   autocomplete="email" required>
+          </div>
+          <div class="auth-input-box">
+            <input id="registerPassword" type="password" placeholder="Password (at least 8 characters)"
+                   minlength="8" autocomplete="new-password" required>
+          </div>
+          <div class="auth-input-box">
+            <input id="confirmPassword" type="password" placeholder="Confirm password"
+                   autocomplete="new-password" required>
+          </div>
+          <p id="registerMessage" class="auth-message" role="status" aria-live="polite"></p>
+          <button class="btn btn-primary full" type="submit">Create account</button>
+          <p class="auth-hint">Use at least 8 characters for your password.</p>
+        </form>
+      </section>
+
+      <div class="auth-toggle-box">
+        <section class="auth-toggle-panel left">
+          <h2>Hello, Welcome!</h2>
+          <p>New to Learn Language? Create an account and start learning.</p>
+          <button type="button" class="btn" id="showRegister">Sign up</button>
+        </section>
+        <section class="auth-toggle-panel right">
+          <h2>Welcome Back!</h2>
+          <p>Already have an account? Sign in to continue your progress.</p>
+          <button type="button" class="btn" id="showLogin">Log in</button>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+
+
+// Curated starter set of widely learned national/official languages.
+// Add or edit entries here; the rest of the app reads this one source.
+
+const languages = [
+ {code:"ar",name:"Arabic",native:"العربية",flag:"🇸🇦",region:"Middle East & North Africa",greeting:"مرحبًا"},
+ {code:"sq",name:"Albanian",native:"Shqip",flag:"🇦🇱",region:"Europe",greeting:"Përshëndetje"},
+ {code:"am",name:"Amharic",native:"አማርኛ",flag:"🇪🇹",region:"East Africa",greeting:"ሰላም"},
+ {code:"bn",name:"Bengali",native:"বাংলা",flag:"🇧🇩",region:"South Asia",greeting:"হ্যালো"},
+ {code:"bs",name:"Bosnian",native:"Bosanski",flag:"🇧🇦",region:"Europe",greeting:"Zdravo"},
+ {code:"bg",name:"Bulgarian",native:"Български",flag:"🇧🇬",region:"Europe",greeting:"Здравей"},
+ {code:"my",name:"Burmese",native:"မြန်မာဘာသာ",flag:"🇲🇲",region:"Southeast Asia",greeting:"မင်္ဂလာပါ"},
+ {code:"ca",name:"Catalan",native:"Català",flag:"🇪🇸",region:"Europe",greeting:"Hola"},
+ {code:"zh",name:"Chinese (Mandarin)",native:"中文",flag:"🇨🇳",region:"East Asia",greeting:"你好"},
+ {code:"hr",name:"Croatian",native:"Hrvatski",flag:"🇭🇷",region:"Europe",greeting:"Bok"},
+ {code:"cs",name:"Czech",native:"Čeština",flag:"🇨🇿",region:"Europe",greeting:"Ahoj"},
+ {code:"da",name:"Danish",native:"Dansk",flag:"🇩🇰",region:"Europe",greeting:"Hej"},
+ {code:"nl",name:"Dutch",native:"Nederlands",flag:"🇳🇱",region:"Europe",greeting:"Hallo"},
+ {code:"en",name:"English",native:"English",flag:"🇬🇧",region:"Global",greeting:"Hello"},
+ {code:"et",name:"Estonian",native:"Eesti",flag:"🇪🇪",region:"Europe",greeting:"Tere"},
+ {code:"fil",name:"Filipino",native:"Filipino",flag:"🇵🇭",region:"Southeast Asia",greeting:"Kumusta"},
+ {code:"fi",name:"Finnish",native:"Suomi",flag:"🇫🇮",region:"Europe",greeting:"Hei"},
+ {code:"fr",name:"French",native:"Français",flag:"🇫🇷",region:"Europe & Africa",greeting:"Bonjour"},
+ {code:"ka",name:"Georgian",native:"ქართული",flag:"🇬🇪",region:"West Asia",greeting:"გამარჯობა"},
+ {code:"de",name:"German",native:"Deutsch",flag:"🇩🇪",region:"Europe",greeting:"Hallo"},
+ {code:"el",name:"Greek",native:"Ελληνικά",flag:"🇬🇷",region:"Europe",greeting:"Γειά σας"},
+ {code:"gu",name:"Gujarati",native:"ગુજરાતી",flag:"🇮🇳",region:"South Asia",greeting:"નમસ્તે"},
+ {code:"ha",name:"Hausa",native:"Hausa",flag:"🇳🇬",region:"West Africa",greeting:"Sannu"},
+ {code:"he",name:"Hebrew",native:"עברית",flag:"🇮🇱",region:"West Asia",greeting:"שלום"},
+ {code:"hi",name:"Hindi",native:"हिन्दी",flag:"🇮🇳",region:"South Asia",greeting:"नमस्ते"},
+ {code:"hu",name:"Hungarian",native:"Magyar",flag:"🇭🇺",region:"Europe",greeting:"Helló"},
+ {code:"is",name:"Icelandic",native:"Íslenska",flag:"🇮🇸",region:"Europe",greeting:"Halló"},
+ {code:"id",name:"Indonesian",native:"Bahasa Indonesia",flag:"🇮🇩",region:"Southeast Asia",greeting:"Halo"},
+ {code:"ga",name:"Irish",native:"Gaeilge",flag:"🇮🇪",region:"Europe",greeting:"Dia dhuit"},
+ {code:"it",name:"Italian",native:"Italiano",flag:"🇮🇹",region:"Europe",greeting:"Ciao"},
+ {code:"ja",name:"Japanese",native:"日本語",flag:"🇯🇵",region:"East Asia",greeting:"こんにちは"},
+ {code:"kn",name:"Kannada",native:"ಕನ್ನಡ",flag:"🇮🇳",region:"South Asia",greeting:"ನಮಸ್ಕಾರ"},
+ {code:"kk",name:"Kazakh",native:"Қазақ тілі",flag:"🇰🇿",region:"Central Asia",greeting:"Сәлем"},
+ {code:"km",name:"Khmer",native:"ភាសាខ្មែរ",flag:"🇰🇭",region:"Southeast Asia",greeting:"សួស្តី"},
+ {code:"ko",name:"Korean",native:"한국어",flag:"🇰🇷",region:"East Asia",greeting:"안녕하세요"},
+ {code:"lo",name:"Lao",native:"ພາສາລາວ",flag:"🇱🇦",region:"Southeast Asia",greeting:"ສະບາຍດີ"},
+ {code:"lv",name:"Latvian",native:"Latviešu",flag:"🇱🇻",region:"Europe",greeting:"Sveiki"},
+ {code:"lt",name:"Lithuanian",native:"Lietuvių",flag:"🇱🇹",region:"Europe",greeting:"Labas"},
+ {code:"lb",name:"Luxembourgish",native:"Lëtzebuergesch",flag:"🇱🇺",region:"Europe",greeting:"Moien"},
+ {code:"mk",name:"Macedonian",native:"Македонски",flag:"🇲🇰",region:"Europe",greeting:"Здраво"},
+ {code:"mg",name:"Malagasy",native:"Malagasy",flag:"🇲🇬",region:"East Africa",greeting:"Salama"},
+ {code:"ms",name:"Malay",native:"Bahasa Melayu",flag:"🇲🇾",region:"Southeast Asia",greeting:"Helo"},
+ {code:"ml",name:"Malayalam",native:"മലയാളം",flag:"🇮🇳",region:"South Asia",greeting:"നമസ്കാരം"},
+ {code:"mt",name:"Maltese",native:"Malti",flag:"🇲🇹",region:"Europe",greeting:"Bonġu"},
+ {code:"mn",name:"Mongolian",native:"Монгол",flag:"🇲🇳",region:"East Asia",greeting:"Сайн байна уу"},
+ {code:"ne",name:"Nepali",native:"नेपाली",flag:"🇳🇵",region:"South Asia",greeting:"नमस्ते"},
+ {code:"no",name:"Norwegian",native:"Norsk",flag:"🇳🇴",region:"Europe",greeting:"Hei"},
+ {code:"ps",name:"Pashto",native:"پښتو",flag:"🇦🇫",region:"Central & South Asia",greeting:"سلام"},
+ {code:"fa",name:"Persian",native:"فارسی",flag:"🇮🇷",region:"West Asia",greeting:"سلام"},
+ {code:"pl",name:"Polish",native:"Polski",flag:"🇵🇱",region:"Europe",greeting:"Cześć"},
+ {code:"pt",name:"Portuguese",native:"Português",flag:"🇵🇹",region:"Europe & South America",greeting:"Olá"},
+ {code:"pa",name:"Punjabi",native:"ਪੰਜਾਬੀ",flag:"🇮🇳",region:"South Asia",greeting:"ਸਤ ਸ੍ਰੀ ਅਕਾਲ"},
+ {code:"ro",name:"Romanian",native:"Română",flag:"🇷🇴",region:"Europe",greeting:"Salut"},
+ {code:"ru",name:"Russian",native:"Русский",flag:"🇷🇺",region:"Europe & Asia",greeting:"Здравствуйте"},
+ {code:"sr",name:"Serbian",native:"Српски",flag:"🇷🇸",region:"Europe",greeting:"Здраво"},
+ {code:"si",name:"Sinhala",native:"සිංහල",flag:"🇱🇰",region:"South Asia",greeting:"ආයුබෝවන්"},
+ {code:"sk",name:"Slovak",native:"Slovenčina",flag:"🇸🇰",region:"Europe",greeting:"Ahoj"},
+ {code:"sl",name:"Slovenian",native:"Slovenščina",flag:"🇸🇮",region:"Europe",greeting:"Živjo"},
+ {code:"so",name:"Somali",native:"Soomaali",flag:"🇸🇴",region:"East Africa",greeting:"Salaan"},
+ {code:"es",name:"Spanish",native:"Español",flag:"🇪🇸",region:"Europe & Americas",greeting:"Hola"},
+ {code:"sw",name:"Swahili",native:"Kiswahili",flag:"🇹🇿",region:"East Africa",greeting:"Jambo"},
+ {code:"sv",name:"Swedish",native:"Svenska",flag:"🇸🇪",region:"Europe",greeting:"Hej"},
+ {code:"tl",name:"Tagalog",native:"Tagalog",flag:"🇵🇭",region:"Southeast Asia",greeting:"Kamusta"},
+ {code:"ta",name:"Tamil",native:"தமிழ்",flag:"🇮🇳",region:"South Asia",greeting:"வணக்கம்"},
+ {code:"te",name:"Telugu",native:"తెలుగు",flag:"🇮🇳",region:"South Asia",greeting:"నమస్కారం"},
+ {code:"th",name:"Thai",native:"ไทย",flag:"🇹🇭",region:"Southeast Asia",greeting:"สวัสดี"},
+ {code:"tr",name:"Turkish",native:"Türkçe",flag:"🇹🇷",region:"West Asia & Europe",greeting:"Merhaba"},
+ {code:"uk",name:"Ukrainian",native:"Українська",flag:"🇺🇦",region:"Europe",greeting:"Привіт"},
+ {code:"ur",name:"Urdu",native:"اردو",flag:"🇵🇰",region:"South Asia",greeting:"سلام"},
+ {code:"uz",name:"Uzbek",native:"Oʻzbekcha",flag:"🇺🇿",region:"Central Asia",greeting:"Salom"},
+ {code:"vi",name:"Vietnamese",native:"Tiếng Việt",flag:"🇻🇳",region:"Southeast Asia",greeting:"Xin chào"},
+ {code:"cy",name:"Welsh",native:"Cymraeg",flag:"🏴",region:"Europe",greeting:"Helo"},
+ {code:"yo",name:"Yoruba",native:"Yorùbá",flag:"🇳🇬",region:"West Africa",greeting:"Bawo"},
+ {code:"zu",name:"Zulu",native:"isiZulu",flag:"🇿🇦",region:"Southern Africa",greeting:"Sawubona"}
+];
+
+
+const $ = (s) => document.querySelector(s);
+const view = $("#view");
+const sampleLessons = [
+ {id:"greetings",
+  title:"Greetings and introductions",
+  level:"Beginner",
+  duration:"8 min",
+  icon:"👋",
+  description:"Say hello, introduce yourself, and ask someone's name."},
+ {id:"numbers",
+  title:"Numbers 1–20",
+  level:"Beginner",
+  duration:"10 min",
+  icon:"🔢",
+  description:"Learn common numbers and practice saying them aloud."},
+ {id:"everyday",
+  title:"Everyday expressions",
+  level:"Beginner",
+  duration:"12 min",
+  icon:"💬",
+  description:"Use polite expressions in simple daily situations."},
+ {id:"questions",
+  title:"Ask simple questions",
+  level:"Beginner",
+  duration:"12 min",
+  icon:"❓",
+  description:"Build useful questions with who, what, where, and when."}
+];
+
+const lessonQuestions = {
+ greetings:[
+  {prompt:"Which phrase is a greeting in your selected language?",
+    options:["Goodbye","Thank you",null],answer:2},
+  {prompt:"What is a polite way to introduce yourself?",
+    options:["My name is…","Where is it?","Good night"],answer:0},
+  {prompt:"Which question asks for someone's name?",
+    options:["How old is it?","What is your name?","Where are we?"],answer:1},
+  {prompt:"When do you usually say “Good morning”?",
+    options:["At the start of the day","When leaving at night","When saying thanks"],answer:0},
+  {prompt:"Which phrase is commonly used when meeting someone for the first time?",
+    options:["Nice to meet you","I'm lost","See you yesterday"],answer:0},
+  {prompt:"What is a friendly way to say goodbye?",
+    options:["Hello","See you later","Please"],answer:1},
+  {prompt:"Which greeting is suited to the evening?",
+    options:["Good evening","Good morning","You're welcome"],answer:0},
+  {prompt:"If someone says “Hello,” what is a suitable response?",
+    options:["Hello","I'm sorry","How much?"],answer:0},
+  {prompt:"Which expression introduces your name?",
+    options:["I am called…","I would like water","It is over there"],answer:0},
+  {prompt:"When someone leaves, which phrase can you use?",
+    options:["Goodbye","Good morning","Thank you"],answer:0}
+ ],
+
+ numbers:[
+  {prompt:"Which number comes after 1?",
+    options:["3","2","5"],answer:1},
+  {prompt:"How many is a pair?",  
+    options:["Two","Three","Four"],answer:0},
+  {prompt:"Which number comes before 5?",
+    options:["3","4","6"],answer:1},
+  {prompt:"What is 2 + 2?",
+    options:["3","4","5"],answer:1},
+  {prompt:"Which number is greater: 7 or 9?",
+    options:["7","9","They are equal"],answer:1},
+  {prompt:"How many days are in a week?",
+    options:["Five","Seven","Ten"],answer:1},
+  {prompt:"What is 10 - 1?",
+    options:["8","9","11"],answer:1},
+  {prompt:"Which number comes between 12 and 14?",
+    options:["11","13","15"],answer:1},
+  {prompt:"What is 5 + 5?",
+    options:["10","15","20"],answer:0},
+  {prompt:"Which number comes after 19?",
+    options:["18","20","21"],answer:1}
+ ], 
+
+ everyday:[
+  {prompt:"What do you say when someone helps you?",
+    options:["Thank you","Goodbye","Excuse me"],answer:0},
+  {prompt:"What is a polite response to “Thank you”?",
+    options:["You're welcome","Good morning","I'm sorry"],answer:0},
+  {prompt:"Which word makes a request more polite?",
+    options:["Please","Never","Yesterday"],answer:0},
+  {prompt:"What can you say after accidentally bumping into someone?",
+    options:["I'm sorry","See you later","You're welcome"],answer:0},
+  {prompt:"Which phrase politely gets someone's attention?",
+    options:["Excuse me","Good night","Thank you"],answer:0},
+  {prompt:"What do you say when you did not hear someone?",
+    options:["Could you repeat that, please?","Goodbye forever","How many?"],answer:0},
+  {prompt:"Which phrase offers help?",
+    options:["Can I help you?","Where is my help?","I helped yesterday"],answer:0},
+  {prompt:"What is a polite way to ask for water?",
+    options:["Water, now.","Could I have some water, please?","You have water."],answer:1},
+  {prompt:"What do you say when accepting someone's offer?",
+    options:["Yes, please","No, thank you","Goodbye"],answer:0},
+  {prompt:"Which phrase politely declines an offer?",
+    options:["No, thank you","Yes, please","Excuse me"],answer:0}
+ ],
+
+ questions:[
+  {prompt:"Which question word asks about a person?",
+    options:["Who","Where","When"],answer:0},
+  {prompt:"Which question word asks about a place?",
+    options:["What","Where","Who"],answer:1},
+  {prompt:"Which question word asks about a time?",
+    options:["When","Why","Who"],answer:0},
+  {prompt:"Which question word asks for a thing or information?",
+    options:["What","Where","When"],answer:0},
+  {prompt:"Which question asks someone to identify a person?",
+    options:["Who is that?","Where is that?","When is that?"],answer:0},
+  {prompt:"Which question asks for a location?",
+    options:["What is the station?","Where is the station?","Who is the station?"],answer:1},
+  {prompt:"Which question asks about the time of an event?",
+    options:["When does it start?","Who does it start?","Where does it start?"],answer:0},
+  {prompt:"Which question asks for the name of an object?",
+    options:["What is this?","When is this?","Who is this?"],answer:0},
+  {prompt:"Which question word asks for a reason?",
+    options:["Why","Where","Who"],answer:0},
+  {prompt:"Which question asks about a method or way to do something?",
+    options:["How do I get there?","Who do I get there?","When do I get there?"],answer:0}
+ ]
+};
+
+const lessonLevels = ["Beginner","Intermediate","Hard","Expert","Professional"];
+const advancedLessonQuestions = {
+ greetings:{
+  Intermediate:[
+   ["You meet someone at 2 p.m. Which greeting fits best?",["Good evening","Good afternoon","Good night"],1],
+   ["Someone says “Pleased to meet you.” What is a natural reply?",["Pleased to meet you too","Good night","You're welcome"],0],
+   ["Which introduction sounds most natural?",["I name is Ana.","My name is Ana.","I called Ana."],1],
+   ["You are leaving a friend. Which phrase fits?",["See you later","Nice to meet you","Good morning"],0],
+   ["Which greeting is polite when you do not know someone's name?",["Hey, you","Good morning","What's up, stranger"],1],
+   ["A person introduces their colleague. What should you do?",["Greet the colleague","Ask their age","Walk away"],0],
+   ["Which phrase asks someone to say their name again politely?",["Say your name.","Could you remind me of your name?","Name, now."],1],
+   ["You arrive at a meeting in the morning. Which greeting is suitable?",["Good morning","Good night","See you later"],0],
+   ["Which response acknowledges an introduction?",["It's nice to meet you.","Where is the bus?","I need a ticket."],0],
+   ["Which phrase is a casual farewell?",["Catch you later","Good afternoon","How do you do?"],0]
+  ],
+  
+  Hard:[
+   ["You are unsure whether it is afternoon or evening. Which greeting avoids guessing?",["Hello, it's nice to see you.","Good midnight.","Good afternoon, surely."],0],
+   ["Which is the most formal self-introduction?",["I'm Sam.","Allow me to introduce myself; I'm Sam Lee.","Hey, Sam here."],1],
+   ["A host says “Welcome.” Which reply is most appropriate?",["Thank you for having me.","See you yesterday.","What's your name?"],0],
+   ["You forgot a new acquaintance's name. What is the tactful response?",["I'm sorry, could you remind me of your name?","You again—what's your name?","I don't remember you."],0],
+   ["Which phrase best introduces two people to each other?",["Maya, this is Luis; Luis, this is Maya.","Maya, Luis is here.","You both know why."],0],
+   ["What does “How do you do?” usually function as in a formal introduction?",["A greeting, not a literal question about health","A request for directions","A farewell"],0],
+   ["Which greeting is least suitable for a formal interview?",["Good morning, Ms. Chen.","Hello, it's a pleasure to meet you.","Yo, what's up?"],2],
+   ["A colleague says “It's good to see you again.” What best acknowledges that?",["Good to see you too.","I have never seen you.","Good night."],0],
+   ["Which wording is a polite way to join a group introduction?",["May I introduce myself? I'm Noor.","Move over, I'm Noor.","Who are all of you?"],0],
+   ["When is “Good night” most commonly used?",["As a farewell late in the day","As a midday greeting","When first meeting someone at noon"],0]
+  ],
+  
+  Expert:[
+   ["A person corrects the pronunciation of their name. What is the best response?",["Thank them and repeat it carefully.","Ignore the correction.","Give them a nickname without asking."],0],
+   ["Which greeting is most appropriate in a first business email?",["Dear Dr. Rivera,","Hey bestie,","Yo Rivera,"],0],
+   ["You are unsure which title someone prefers. What is the most respectful approach?",["Use their name or ask their preference.","Guess based on appearance.","Avoid addressing them at all."],0],
+   ["What makes “Nice to meet you” different from “Nice meeting you”?",["The first commonly accompanies an introduction; the second often closes it.","They are both questions.","The second is only a greeting in the morning."],0],
+   ["A guest arrives after introductions have started. What should the host do?",["Introduce the guest and briefly connect them to the group.","Assume everyone already knows them.","Ask the guest to interrupt loudly."],0],
+   ["Which response shows active listening during an introduction?",["Repeat the person's name naturally in your reply.","Change the subject immediately.","Correct their introduction without reason."],0],
+   ["In a formal setting, why might a speaker use a person's title and surname?",["To show respect when that form is customary or preferred.","To make the greeting longer.","To avoid learning their name."],0],
+   ["Someone uses a greeting unfamiliar to you. What is a good response?",["Return a friendly greeting and follow their lead.","Tell them their greeting is wrong.","Refuse to respond."],0],
+   ["Which opening is most suitable when meeting a new client?",["Good afternoon, Ms. Okafor. Thank you for meeting with me.","Hey, what's happening?","You must be the client."],0],
+   ["What should you do after being introduced to several people at once?",["Acknowledge each person and ask for a repeat if needed.","Pretend to remember names you missed.","Address everyone as “you there.”"],0]
+  ],
+  
+  Professional:[
+   ["A client introduces themself using a name that differs from your contact list. What should you do?",["Use the name they gave you and update your notes.","Correct them using the list.","Continue using the old name."],0],
+   ["You are hosting a multilingual meeting. Which opening is most inclusive?",["Welcome everyone, introduce yourself, and explain how participants can join in.","Assume everyone shares the same customs.","Start with unexplained local slang."],0],
+   ["A guest's preferred title is unknown. Which introduction is safest?",["Use their name as provided and let them share their preferred form.","Invent a title.","Avoid introducing them."],0],
+   ["A participant arrives while you are speaking. What is the smoothest response?",["Pause at a suitable moment and welcome them briefly.","Stop the meeting and demand an explanation.","Ignore them for the entire session."],0],
+   ["You mispronounce a partner's name during a public introduction. What should you do?",["Apologize briefly, ask for the correct pronunciation, and use it.","Make a joke about the name.","Continue repeating it incorrectly."],0],
+   ["Which opening best establishes a professional first meeting?",["State your name and role, then invite the other person to introduce themself.","Ask personal questions immediately.","Begin with a sales pitch without greeting."],0],
+   ["A person prefers an informal greeting despite the formal setting. What is appropriate?",["Respect their preference while staying courteous.","Insist on using a title.","Tell them their preference is unprofessional."],0],
+   ["How should you introduce a speaker whose pronouns you do not know?",["Use their name and role without guessing pronouns.","Guess based on appearance.","Avoid naming them."],0],
+   ["A virtual meeting has new attendees joining late. What is a considerate approach?",["Welcome them at a transition and briefly recap who is present.","Restart every introduction each time someone joins.","Call them out for being late."],0],
+   ["What is the best way to close a formal introduction before moving to the agenda?",["Thank the participants and make a clear transition.","Leave without explanation.","Ask everyone to repeat their names again."],0]
+  ]
+ },
+ 
+ numbers:{
+  Intermediate:[
+   ["What is the ordinal form of 3?",["Third","Three","Thirteen"],0],
+   ["Which number is written as “forty-two”?",["24","42","402"],1],
+   ["In 6:30, what does the 30 represent?",["Minutes past the hour","The month","The number of hours"],0],
+   ["Which is the correct way to say 15 items?",["Fifteen items","Fifteenth items","Fiveteen items"],0],
+   ["A price is $8.50. How many dollars and cents is that?",["Eight dollars and fifty cents","Eighty-five dollars","Eight dollars and five cents"],0],
+   ["Which number comes between 29 and 31?",["30","32","28"],0],
+   ["What is one half written as a fraction?",["1/2","2/1","1/3"],0],
+   ["Which is the correct date reading for the 4th day of a month?",["The four day","The fourth","Fourteen"],1],
+   ["How do you say 100 in English?",["One hundred","One thousand","Ten"],0],
+   ["Which number is smaller: 0.4 or 0.7?",["0.4","0.7","They are equal"],0]
+  ],
+  
+  Hard:[
+   ["In “the twenty-first chapter,” what kind of number is “twenty-first”?",["Ordinal","Cardinal","Fraction"],0],
+   ["What is 3/4 commonly read as?",["Three fourths","Third four","Three forty"],0],
+   ["Which expression means 2,500?",["Two thousand five hundred","Two hundred five thousand","Twenty-five hundred thousand"],0],
+   ["A train leaves at 14:05. What is that in 12-hour time?",["2:05 p.m.","4:05 p.m.","12:05 p.m."],0],
+   ["Which wording is clearest for a range from 8 to 12?",["From eight to twelve","Eight or twelve only","Eight times twelve"],0],
+   ["What does “approximately 30” mean?",["Close to 30, but not exact","Exactly 13","At least 300"],0],
+   ["Which is a decimal number?",["2.75","2/75 only","275th"],0],
+   ["If a quantity doubles from 12, what is the new quantity?",["24","14","6"],0],
+   ["How is 1,000,000 commonly said?",["One million","One thousand","One billion"],0],
+   ["Which expression correctly compares 18 and 80?",["Eighteen is less than eighty.","Eighteen is greater than eighty.","Eighteen equals eighty."],0]
+  ],
+  
+  Expert:[
+   ["In “two dozen,” how many items are meant?",["24","12","20"],0],
+   ["Which spoken form is least ambiguous for 1,250 in a price discussion?",["One thousand two hundred fifty","One point two five zero","Twelve hundred and five"],0],
+   ["Why should a speaker repeat a long account number in grouped chunks?",["It helps listeners verify and record it accurately.","It changes the number's value.","It makes the number shorter."],0],
+   ["In many English-speaking contexts, how is 0.08 read?",["Zero point zero eight","Zero point eight","Eight point zero"],0],
+   ["What does “a quarter past six” usually mean?",["6:15","6:45","5:15"],0],
+   ["Which wording distinguishes 13 from 30 more clearly on a noisy call?",["Thirteen; that's one-three.","Thirty, I think.","The number after twelve."],0],
+   ["In a list, what does “the second option” identify?",["Position two","Two items total","A quantity of 20"],0],
+   ["How should you clarify whether “4/5” is a date or fraction?",["Ask for the intended format or say it in words.","Assume it is always a fraction.","Ignore the context."],0],
+   ["What does “increase by 15 percent” mean?",["Add 15 percent of the original amount.","Set the amount to 15.","Subtract 15 units."],0],
+   ["Why is saying “about” useful before an estimated number?",["It signals the figure is approximate.","It makes the figure exact.","It changes the unit."],0]
+  ],
+  
+  Professional:[
+   ["You are reading a booking reference over the phone. What improves accuracy?",["Read it in groups and invite the listener to confirm.","Read it as fast as possible.","Replace unclear digits with guesses."],0],
+   ["A contract contains 1.500 in a locale that uses commas for decimals. What should you do?",["Confirm the intended number and formatting convention.","Assume it means one and a half everywhere.","Remove the punctuation."],0],
+   ["How should you present a percentage in a professional report?",["State the value, what it is measured against, and the time period.","Give a percentage without context.","Use a different denominator on each page."],0],
+   ["A customer says “fifteen” but the order form shows “fifty.” What is best?",["Read the quantity back and confirm before processing.","Choose whichever is cheaper.","Submit both quantities."],0],
+   ["Which is the clearest way to communicate 0.005 in a safety procedure?",["Say “zero point zero zero five” and include the written value and unit.","Say “five” without a unit.","Round it silently to zero."],0],
+   ["You are converting a measurement for an international audience. What should accompany the converted value?",["The unit and, when useful, the original measurement.","Only the digits.","An unrelated currency symbol."],0],
+   ["A financial presentation uses large values. What supports comprehension?",["Consistent grouping, labels, and a stated scale such as thousands or millions.","Changing scales without notice.","Removing units from charts."],0],
+   ["A spoken deadline is “04/05.” What is the safest clarification?",["Ask for the month in words and confirm the year.","Assume the local date format.","Repeat “04/05” louder."],0],
+   ["You must communicate a dosage number verbally. Which practice is safest?",["Use explicit units, speak slowly, and request a read-back.","Use shorthand only.","Rely on context to supply the unit."],0],
+   ["A report compares figures from different currencies. What is essential?",["Label each currency and state the conversion basis or date if converted.","Remove the currency labels.","Compare the raw numerals as if equivalent."],0]
+  ]
+ },
+ 
+ everyday:{
+  Intermediate:[
+   ["Which is a polite request for help?",["Could you help me, please?","Help me now.","You help."],0],
+   ["Someone holds a door for you. What is a natural response?",["Thank you.","Excuse me?","Good night."],0],
+   ["Which phrase politely asks to pass by?",["Excuse me, may I get through?","Move now.","You are blocking."],0],
+   ["You cannot accept an invitation. Which response is courteous?",["Thank you for inviting me, but I can't make it.","No. Never.","Why did you ask?"],0],
+   ["Which phrase asks for something in a shop politely?",["Could I have a bag, please?","Give bag.","Bag now."],0],
+   ["You need a moment to think. What can you say?",["Let me think for a moment, please.","Stop asking.","No answer."],0],
+   ["Which response shows you understood an apology?",["That's all right.","You're welcome for the gift.","Good morning."],0],
+   ["What can you say if you need someone to speak more slowly?",["Could you speak a little more slowly, please?","Speak different.","You are too fast."],0],
+   ["Which phrase politely checks whether something is available?",["Do you have this in another size?","Give another size.","You have size."],0],
+   ["Someone offers you tea and you want it. What do you say?",["Yes, please. Thank you.","No, thank you.","Excuse me, goodbye."],0]
+  ],
+  
+  Hard:[
+   ["Which request is softened with a modal verb?",["Would you mind closing the window?","Close the window.","The window is closed."],0],
+   ["Which wording politely disagrees in a meeting?",["I see your point; could we also consider another option?","That's stupid.","You're wrong, stop."],0],
+   ["What does “I wonder if you could help” communicate?",["A softened request","A direct command","A farewell"],0],
+   ["A restaurant order is wrong. Which response is constructive?",["Excuse me, I think this may be different from what I ordered.","This is terrible; fix it.","You made a mistake again."],0],
+   ["Which phrase is a tactful way to decline more food?",["Thank you, I'm full.","Give me less.","This is bad."],0],
+   ["Which apology includes responsibility?",["I'm sorry I interrupted you.","Sorry you feel that way.","Mistakes happened."],0],
+   ["A colleague is busy. Which request respects their time?",["When you have a moment, could you review this?","Do this immediately.","Why haven't you done it?"],0],
+   ["What does “Would it be possible to reschedule?” do?",["Makes a request indirectly and politely","Gives an order","Confirms a booking"],0],
+   ["Which is a polite way to ask someone to repeat a detail?",["Sorry, could you repeat the last part?","I wasn't listening.","Say it again."],0],
+   ["Which phrase signals a respectful interruption?",["Sorry to interrupt, but may I add something?","Be quiet, I have a point.","I talk now."],0]
+  ],
+  
+  Expert:[
+   ["A direct “No” may sound abrupt in a sensitive exchange. Which reply softens refusal while staying clear?",["I appreciate the offer, but I won't be able to join.","Maybe, maybe not.","Ask me again forever."],0],
+   ["Which apology is most likely to repair a minor inconvenience?",["I'm sorry for the delay; thank you for waiting.","You had to wait.","It wasn't my fault."],0],
+   ["A listener seems confused by an idiom. What is the best move?",["Restate the point in plain language.","Repeat the idiom louder.","Assume they understood."],0],
+   ["Which phrase acknowledges a concern before responding?",["I understand why that would be frustrating.","That's not important.","Calm down."],0],
+   ["A request could impose extra work. Which wording recognizes that?",["If you have capacity, could you help with this?","You can do this for me.","This is your problem."],0],
+   ["What is a tactful response when you need to correct misinformation?",["I may have a different figure; let's check the source together.","You're completely wrong.","I won't discuss it."],0],
+   ["Which phrase helps clarify an ambiguous offer?",["When you say “later,” what time would work for you?","Fine, I guess.","You were unclear."],0],
+   ["Why might “please” not make every command sound polite?",["Tone and phrasing still affect whether it feels respectful.","“Please” always guarantees politeness.","It changes the command into a question automatically."],0],
+   ["Which wording sets a boundary respectfully?",["I can't take that on today, but I can revisit it tomorrow.","Stop asking me.","That is not my concern."],0],
+   ["Someone shares difficult news. Which response is empathetic?",["I'm sorry you're dealing with that. Would you like support?","At least it isn't worse.","You should have known."],0]
+  ],
+  
+  Professional:[
+   ["A customer is upset about a delay. Which first response is most constructive?",["Acknowledge the impact, apologize for the delay, and explain the next step.","Argue that delays happen.","Blame another team."],0],
+   ["You need to reject a proposal while preserving the relationship. What works best?",["Thank them, give a concise reason, and offer an alternative if possible.","Say “No” and end the meeting.","Criticize the person who proposed it."],0],
+   ["A colleague's message sounds curt, but intent is unclear. What is professional?",["Ask a neutral clarifying question before assuming intent.","Reply with an insult.","Forward it to everyone."],0],
+   ["How should you make a time-sensitive request across teams?",["State the need, deadline, context, and invite them to flag constraints.","Send “urgent” with no details.","Demand an immediate reply."],0],
+   ["You made an error that affected a client. Which response is accountable?",["Acknowledge the error, explain the fix, and share how recurrence will be prevented.","Hide the error.","Blame the client."],0],
+   ["A meeting is running over. How can you redirect politely?",["To respect everyone's time, may we move to the decision and follow up on details?","This meeting is pointless.","Everyone stop talking."],0],
+   ["Which wording best negotiates a change in scope?",["Could we review the impact and agree on a revised timeline?","Do more for the same price.","That is impossible; goodbye."],0],
+   ["A customer's request is outside policy. What should you say?",["Explain the limitation clearly and identify any permitted alternatives.","Pretend the policy does not exist.","Quote policy without addressing their need."],0],
+   ["You need to disagree with a senior stakeholder. What is most effective?",["Present evidence respectfully and invite discussion of the trade-offs.","Dismiss their view personally.","Stay silent, then undermine the decision."],0],
+   ["A participant dominates a discussion. Which facilitation phrase is respectful?",["I'd like to hear from others too; then we can return to your point.","You talk too much.","Stop contributing."],0]
+  ]
+ },
+ 
+ questions:{
+  Intermediate:[
+   ["Which question word asks for a reason?",["Why","Where","Who"],0],
+   ["Which is a correctly formed question?",["Where does she live?","Where she does live?","Where lives she?"],0],
+   ["Which question expects a yes-or-no answer?",["Do you speak Spanish?","Where do you live?","Why are you here?"],0],
+   ["Which word completes: “___ is your appointment?”",["When","Who","What"],0],
+   ["Which question asks about possession?",["Whose bag is this?","Who bag is this?","Where bag is this?"],0],
+   ["Which is the natural question about a method?",["How did you solve it?","Who did you solve it?","When did you solve it?"],0],
+   ["Which question asks about a quantity?",["How many tickets do we need?","How tickets do we need?","Who many tickets?"],0],
+   ["Choose the correct question about a singular object.",["What does this button do?","What do this button does?","What this button do?"],0],
+   ["Which question asks for a choice between options?",["Would you like tea or coffee?","Where is the tea?","Who made the coffee?"],0],
+   ["Which is a polite question asking permission?",["May I sit here?","I sit here?","Where sit here?"],0]
+  ],
+  
+  Hard:[
+   ["Which is the correct indirect question?",["Could you tell me where the station is?","Could you tell me where is the station?","Could tell where station?"],0],
+   ["Which question correctly uses do-support?",["What time does the store close?","What time the store does close?","What time closes the store does?"],0],
+   ["Which “who” question has correct subject order?",["Who called you?","Who did called you?","Who you called?"],0],
+   ["Which “who” question correctly asks about the object?",["Who did you call?","Who you did call?","Who called did you?"],0],
+   ["Which question includes the correct preposition?",["Who are you waiting for?","Who are you waiting?","For who you waiting?"],0],
+   ["Which tag question is correctly formed: “You're ready, ___?”",["aren't you","don't you","isn't it"],0],
+   ["What does rising intonation often signal in a spoken yes-or-no question?",["A request for confirmation or an answer","A completed statement only","A command"],0],
+   ["Which is the correct embedded question after “Do you know…”?",["Do you know what time it is?","Do you know what time is it?","Do you know what is time it?"],0],
+   ["Which question politely asks for clarification?",["Could you explain what you mean by “soon”?","What does “soon” mean, obviously?","You mean soon?"],0],
+   ["Which question correctly asks about the number of people?",["How many people attended?","How much people attended?","How people many attended?"],0]
+  ],
+  
+  Expert:[
+   ["Which sentence has correct word order for an embedded question?",["I'd like to know when the meeting begins.","I'd like to know when does the meeting begin.","I'd like to know when begins the meeting."],0],
+   ["Which question is grammatically correct in formal English?",["To whom should I send the report?","To who should I send the report?","Whom I should send the report to?"],0],
+   ["Which wording is least leading when asking for feedback?",["What worked well, and what could be improved?","You liked it, didn't you?","Why didn't you like it?"],0],
+   ["Which question uses a negative form to express surprise?",["Didn't you receive the message?","You didn't received the message?","Did you not received the message?"],0],
+   ["Which question best distinguishes a cause from a time?",["Why did the launch move, and when was it rescheduled?","When did the launch move why?","Who moved the launch when?"],0],
+   ["Which is the clearest way to ask about a specific reference?",["Which version are you referring to, the draft or the final copy?","What are you referring?","Which you mean?"],0],
+   ["Which question form is grammatically correct after “I wonder”?",["I wonder whether they have arrived.","I wonder have they arrived.","I wonder whether have they arrived."],0],
+   ["What is the function of a rhetorical question?",["It can emphasize a point without expecting a literal answer.","It always asks for a precise measurement.","It is only used to request directions."],0],
+   ["Which question is most neutral in an investigation?",["What happened next?","Why did you make such a mistake?","You caused this, right?"],0],
+   ["Which wording asks for a definition without assuming shared meaning?",["What does “complete” mean for this task?","You know what complete means, right?","Why don't you understand complete?"],0]
+  ],
+  
+  Professional:[
+   ["In a client interview, which question is most open-ended?",["Could you describe the main challenge your team is facing?","The main challenge is cost, right?","Is the challenge cost?"],0],
+   ["Which question best confirms a requirement without suggesting an answer?",["What outcome would make this solution successful for you?","You want the fastest option, don't you?","The fastest option is best, yes?"],0],
+   ["You need to clarify an ambiguous deadline. What should you ask?",["What date and time, including time zone, should we use as the deadline?","Is it due soon?","You mean Friday, right?"],0],
+   ["Which follow-up checks a speaker's meaning respectfully?",["When you say “ready,” do you mean tested or approved for release?","Ready means ready, correct?","Why are you being vague?"],0],
+   ["Which question helps a team identify root causes without assigning blame?",["What conditions contributed to the issue?","Who should we blame?","Why did you fail?"],0],
+   ["Which question is best for checking consent before sharing a quote?",["May I quote this comment in the report, and how should I attribute it?","I can quote you, right?","You don't mind if I share this?"],0],
+   ["A stakeholder gives a broad request. What question makes scope actionable?",["Which users, tasks, and constraints should the first release include?","Can you be more specific?","What do you want, exactly?"],0],
+   ["Which phrasing invites dissent in a decision meeting?",["What risks or alternatives have we not considered?","Everyone agrees, right?","Any objections? No? Great."],0],
+   ["Which question best verifies a numerical claim?",["What source and time period support that figure?","That number is accurate, isn't it?","Who said it was wrong?"],0],
+   ["How can a professional interviewer avoid a double-barreled question?",["Ask about one topic at a time.","Combine several topics into one long question.","Suggest the answer in the question."],0]
+  ]
+ }
+};
+
+function makeQuestions(entries){
+  return entries.map(([prompt,options,answer],index)=>{
+    const offset=index%options.length;
+    return {
+      prompt,
+      options:options.map((_,optionIndex)=>options[(optionIndex+offset)%options.length]),
+      answer:(answer-offset+options.length)%options.length
+    };
+  });
+}
+
+for(const id of Object.keys(lessonQuestions)){
+  lessonQuestions[id].push(...lessonLevels.slice(1).flatMap(level=>makeQuestions(advancedLessonQuestions[id][level])));
+}
+
+const vocabulary = {
+ en:{hello:["hello","a greeting used when meeting someone","interjection"],
+  thank:["thank you","an expression of gratitude","phrase"],
+  water:["water","a clear liquid essential for life","noun"],
+  book:["book","a written or printed work","noun"],
+  friend:["friend","a person whom one knows and likes","noun"]},
+ 
+  fil:{hello:["kumusta","salitang pambati kapag may nakasalubong","pagbati"],
+  thank:["salamat","pagpapahayag ng pasasalamat","pagbati"],
+  water:["tubig","likidong mahalaga sa buhay","pangngalan"],
+  book:["aklat","koleksiyon ng mga pahina na may teksto","pangngalan"],
+  friend:["kaibigan","taong may mabuting ugnayan sa iyo","pangngalan"]}
+};
+
+const state = {user:null, progress:{completed:[],selectedLanguage:"es",streak:0,learningDay:"",questionSetVersion:0,questionIndex:{}},authMode:"login",languageFilter:"",quizIndex:0};
+const firebaseEnabled = false;
+const accountsKey = "polyglobe-demo-accounts";
+
+function courseQuestionProgress(){
+  let answered=0;
+  let total=0;
+  const lessons=sampleLessons.map(lesson=>{
+    const questions=lessonQuestions[lesson.id]||[];
+    const lessonAnswered=state.progress.completed.includes(lesson.id)
+      ?questions.length
+      :Math.min(Number(state.progress.questionIndex[lesson.id])||0,questions.length);
+    answered+=lessonAnswered;
+    total+=questions.length;
+    return {
+      id:lesson.id,
+      answered:lessonAnswered,
+      total:questions.length,
+      percent:questions.length?lessonAnswered/questions.length*100:0
+    };
+  });
+  return {
+    answered,
+    total,
+    percent:total?answered/total*100:0,
+    lessons
+  };
+}
+
+function getAccounts(){try{return JSON.parse(localStorage.getItem(accountsKey)||"[]")}catch{return []}}
+function saveAccounts(accounts){localStorage.setItem(accountsKey,JSON.stringify(accounts))}
+$("#year").textContent = new Date().getFullYear();
+
+function selectedLanguage(){return languages.find(l=>l.code===state.progress.selectedLanguage)||languages.find(l=>l.code==="es")||languages[0]}
+function route(){return location.hash.replace("#","")||"home"}
+function setRoute(r){location.hash=r}
+function setActiveNav(){document.querySelectorAll("[data-route]").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+route()))}
+function shell(html){view.innerHTML=html;setActiveNav();
+  $("#mainNav").classList.remove("open")}
+function home(){
+  const lang=selectedLanguage();
+  shell(`<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">A WORLD OF LANGUAGES, ONE STEP AT A TIME</p>
+      <h1>Learn a language.<br><span>Open a world.</span></h1>
+      <p class="lead">Build real-world confidence through bite-sized lessons, useful vocabulary, listening practice, and a learning path that grows with you.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="startLearning">Start learning →</button>
+        <button class="btn btn-outline" id="exploreLanguages">Explore languages</button>
+      </div>
+        <p class="muted">Currently learning: <b>${lang.flag} ${lang.name}</b></p>
+    </div>
+      <div class="hero-art">
+        <div class="globe">🌍</div>
+        <div class="float-card float-one">✨ Small lessons, big progress</div>
+        <div class="float-card float-two">🗣️ ${lang.greeting}</div>
+      </div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">YOUR NEXT STEP</p>
+      <h2>Continue your learning</h2>
+      <p class="muted">A simple path helps you stay consistent.</p>
+    </div>
+      <button class="btn btn-outline" id="viewPath">View learning path</button>
+  </div>
+      <div class="grid">
+        <article class="card">
+          <div class="lesson-icon">📘</div>
+          <h3>Guided beginner lessons</h3>
+          <p>Start with greetings, everyday expressions, and useful questions.</p>
+        </article>
+        <article class="card">
+          <div class="lesson-icon">🔎</div>
+          <h3>Build your vocabulary</h3>
+          <p>Look up words, review definitions, and save words to practice.</p>
+        </article>
+          <article class="card">
+            <div class="lesson-icon">🎧</div>
+            <h3>Listen and speak</h3>
+            <p>Use built-in speech tools to hear and practice supported phrases.</p>
+            </article>
+        </div>
+  </section>
+
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">CHOOSE YOUR LANGUAGE</p>
+      <h2>Where will you begin?</h2>
+    </div>
+      <button class="btn btn-outline" id="allLanguages">See all languages</button>
+  </div>
+    <div class="grid">${languages.slice(0,6).map(languageCard).join("")}</div>
+</section>`);
+
+$("#startLearning").onclick=()=>setRoute("learn");
+$("#exploreLanguages").onclick=()=>setRoute("languages");
+$("#viewPath").onclick=()=>setRoute("learn");
+$("#allLanguages").onclick=()=>setRoute("languages");
+wireLanguageCards()}
+
+function languageCard(l){
+  return `<article class="card language-card" data-language="${l.code}">
+    <span class="flag">${l.flag}</span>
+    <div>
+      <b>${l.name}</b>
+      <div class="small">${l.native} · ${l.region}</div>
+    </div>
+    </article>`}
+
+function languagesPage(){shell(`<section class="page container">
+  <div class="page-intro">
+    <p class="eyebrow">FIND YOUR NEXT LANGUAGE</p>
+    <h1 class="page-title">Explore languages</h1>
+    <p>Choose a language to personalize your learning path.</p>
+  </div>
+    <input class="search" id="languageSearch" placeholder="Search by language, native name, or region…" value="${state.languageFilter}">
+    <div class="grid" id="languageGrid" style="margin-top:18px">${filteredLanguages().map(languageCard).join("")}</div>
+</section>`);
+
+$("#languageSearch").addEventListener("input",e=>{state.languageFilter=e.target.value;
+$("#languageGrid").innerHTML=filteredLanguages().map(languageCard).join("");
+wireLanguageCards()});wireLanguageCards()}
+
+function filteredLanguages(){
+  const q=state.languageFilter.toLowerCase();
+  return languages.filter(l=>(l.name+" "+l.native+" "+l.region).toLowerCase().includes(q))}
+
+function wireLanguageCards(){
+  document.querySelectorAll("[data-language]").forEach(el=>el.onclick=()=>{state.progress.selectedLanguage=el.dataset.language;
+    persist();
+    setRoute("learn")})}
+
+function learnPage(){
+  const l=selectedLanguage();
+  const done=state.progress.completed.length;
+  const course=courseQuestionProgress();
+  shell(`<section class="page container">
+    <div class="page-intro">
+      <p class="eyebrow">YOUR PERSONAL COURSE</p>
+      <h1 class="page-title">${l.flag} Learn ${l.name}</h1>
+      <p>Begin with practical foundations. Lessons are short so you can make progress every day.</p>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="section-head">
+        <div>
+          <b>Progressive pathway</b>
+          <p class="muted">${course.answered} of ${course.total} questions answered · ${done} of ${sampleLessons.length} lessons completed · resets daily</p>
+        </div>
+        <span class="pill">${Math.round(course.percent)}% complete</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${course.percent}%"></div>
+      </div>
+      </div>
+      <div class="lesson-list">${sampleLessons.map((x,i)=>
+        `<article class="card lesson">
+          <div class="lesson-info">
+            <div class="lesson-icon">${x.icon}</div>
+          <div>
+            <b>${i+1}. ${x.title}</b>
+            <p>${x.description}</p>
+            <span class="pill">Beginner → Professional · 50 questions</span>
+          </div>
+          </div>
+          <button class="btn ${state.progress.completed.includes(x.id)?"btn-light":"btn-primary"}" data-lesson="${x.id}">${state.progress.completed.includes(x.id)?"Completed ✓":"Start lesson"}</button>
+        </article>`).join("")}
+      </div>
+</section>`);
+document.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>openLesson(b.dataset.lesson))}
+
+function openLesson(id){
+  resetDailyProgress();
+  const lesson=sampleLessons.find(x=>x.id===id);
+  if(!lesson)
+  return;
+const l=selectedLanguage();
+const questions=lessonQuestions[id];
+const questionIndex=state.progress.questionIndex[id]||0;
+const currentLevel=lessonLevels[Math.min(Math.floor(questionIndex/10),lessonLevels.length-1)];
+const levelQuestionIndex=questionIndex%10;
+const lessonComplete=state.progress.completed.includes(id);
+const question=questions[questionIndex];
+shell(`<section class="page container">
+  <button class="text-button" id="backLessons">← Back to lessons</button>
+  <div class="card" style="margin-top:18px">
+    <p class="eyebrow">LESSON · ${currentLevel.toUpperCase()} LEVEL</p>
+    <h1 class="page-title">${lesson.icon} ${lesson.title}</h1>
+    <p>${lesson.description}</p>
+    <div class="card" style="background:var(--pale);margin:22px 0">
+      <p class="muted">Practice phrase in ${l.name}</p>
+      <div class="word">${l.greeting}</div>
+      <p>Meaning: Hello</p>
+      <button class="btn btn-outline" id="speakPhrase">🔊 Hear pronunciation</button>
+      </div>
+      ${lessonComplete?`<h3>Lesson complete for today!</h3><p>You answered all 50 questions across five levels. Come back tomorrow to practice this part again.</p>`:`
+      <h3>${currentLevel} · Question ${levelQuestionIndex+1} of 10</h3>
+      <p class="muted">Overall: ${questionIndex+1} of ${questions.length}</p>
+      <p>${question.prompt.replace("your selected language",l.name)}</p>
+      <div class="lesson-list">
+        ${question.options.map((option,index)=>`<button class="btn btn-outline quiz-option" data-answer="${index}">${option===null?l.greeting:option}</button>`).join("")}
+      </div>
+      <p id="quizFeedback" class="muted" aria-live="polite"></p>
+      <button class="btn btn-primary" id="continueQuestion" style="display:none">Continue</button>`}
+    </div>
+</section>`);
+
+$("#backLessons").onclick=()=>{if(route()==="learn")learnPage();
+else setRoute("learn")};
+
+$("#speakPhrase").onclick=()=>speak(l.greeting,l.code);
+document.querySelectorAll(".quiz-option").forEach(b=>b.onclick=()=>{
+  if(resetDailyProgress()){openLesson(id);
+    return}
+  
+    const correct=Number(b.dataset.answer)===question.answer;
+  $("#quizFeedback").textContent=correct?"Correct! Great work.":"Not quite. Try again.";
+  $("#quizFeedback").style.color=correct?"var(--green)":"#b54708";
+  if(correct){
+    document.querySelectorAll(".quiz-option").forEach(option=>option.disabled=true);
+    $("#continueQuestion").style.display="";
+  }
+});
+
+if(!lessonComplete)$("#continueQuestion").onclick=()=>{
+  if(resetDailyProgress()){openLesson(id);return}
+  const nextIndex=questionIndex+1;
+  state.progress.questionIndex[id]=nextIndex;
+  if(nextIndex>=questions.length&&!state.progress.completed.includes(id))state.progress.completed.push(id);
+  persist();
+  if(nextIndex>=questions.length)setRoute("learn");
+  else openLesson(id);
+}}
+
+function dictionaryPage(){
+  shell(`<section class="page container">
+    <div class="page-intro">
+      <p class="eyebrow">WORD EXPLORER</p>
+      <h1 class="page-title">Dictionary & thesaurus</h1>
+      <p>Look up a word, review live definitions and examples, and hear how it sounds.</p>
+    </div>
+    <div class="card">
+      <div class="toolbar">
+        <input class="search" id="dictWord" placeholder="Enter a word">
+        <select class="search" id="dictMode">
+          <option value="dictionary">Dictionary</option>
+          <option value="thesaurus">Related words</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="lookupWord">Look up word</button>
+      <div class="dictionary-result" id="dictResult" style="margin-top:22px">
+        <p class="muted">Try: hello, thank, water, book, or friend.</p>
+      </div>
+    </div>
+  </section>`);
+  
+$("#lookupWord").onclick=lookup;
+$("#dictWord").onkeydown=e=>{if(e.key==="Enter")lookup()}}
+
+function escapeDictionaryHtml(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[char]));
+}
+
+async function lookup(){
+  const word=$("#dictWord").value.trim().toLowerCase().replace(/\s+/g," ");
+  const mode=$("#dictMode").value;
+  const result=$("#dictResult");
+
+  if(!word){
+    result.innerHTML='<p class="error">Enter a word first.</p>';
+    return;
+  }
+
+  result.innerHTML='<p class="muted">Looking up “'+escapeDictionaryHtml(word)+'”…</p>';
+  $("#lookupWord").disabled=true;
+
+  try{
+    const response=await fetch(
+      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`
+    );
+    if(!response.ok){
+      if(response.status===404){
+        result.innerHTML='<p class="muted">No definition was found for this word.</p>';
+      }else{
+        result.innerHTML='<p class="error">The dictionary service returned an error. Please try again.</p>';
+      }
+      return;
+    }
+
+    const entries=await response.json();
+    if(!Array.isArray(entries)||!entries.length){
+      result.innerHTML='<p class="muted">No definition was found for this word.</p>';
+      return;
+    }
+
+    const entry=entries[0];
+    const meanings=Array.isArray(entry.meanings)?entry.meanings:[];
+    const phonetic=entry.phonetic||
+      (Array.isArray(entry.phonetics)
+        ?entry.phonetics.find(item=>item&&item.text)?.text
+        :"");
+    const synonyms=new Set();
+    const antonyms=new Set();
+
+    meanings.forEach(meaning=>{
+      (meaning.synonyms||[]).forEach(synonym=>synonyms.add(synonym));
+      (meaning.antonyms||[]).forEach(antonym=>antonyms.add(antonym));
+      (meaning.definitions||[]).forEach(definition=>{
+        (definition.synonyms||[]).forEach(synonym=>synonyms.add(synonym));
+        (definition.antonyms||[]).forEach(antonym=>antonyms.add(antonym));
+      });
+    });
+
+    if(mode==="thesaurus"){
+      result.innerHTML=`<div class="word">${escapeDictionaryHtml(word)}</div>
+        <p class="definition"><b>Synonyms:</b> ${escapeDictionaryHtml([...synonyms].slice(0,24).join(", ")||"No synonyms available.")}</p>
+        <p class="definition"><b>Antonyms:</b> ${escapeDictionaryHtml([...antonyms].slice(0,24).join(", ")||"No antonyms available.")}</p>
+        <button class="btn btn-outline" id="speakWord">🔊 Pronounce</button>`;
+    }else{
+      const meaningsHtml=meanings.slice(0,8).map(meaning=>{
+        const definitions=(meaning.definitions||[]).slice(0,4).map(definition=>{
+          const example=definition.example;
+          return `<li>
+            ${escapeDictionaryHtml(definition.definition||"")}
+            ${example?`<br><span class="muted">Example: ${escapeDictionaryHtml(example)}</span>`:""}
+          </li>`;
+        }).join("");
+        return `<div style="margin-top:12px">
+          <b>${escapeDictionaryHtml(meaning.partOfSpeech||"Word")}</b>
+          <ol class="definition" style="margin:6px 0 0;padding-left:22px">${definitions}</ol>
+        </div>`;
+      }).join("");
+
+      result.innerHTML=`<div class="word">${escapeDictionaryHtml(word)}</div>
+        ${phonetic?`<p class="muted">${escapeDictionaryHtml(phonetic)}</p>`:""}
+        ${meaningsHtml||'<p class="muted">No definitions were returned.</p>'}
+        <button class="btn btn-outline" id="speakWord" style="margin-top:16px">🔊 Pronounce</button>`;
+    }
+
+    $("#speakWord").onclick=()=>speak(word,"en");
+  }catch(error){
+    result.innerHTML='<p class="error">Unable to connect to the dictionary service. Check your internet connection and try again.</p>';
+  }finally{
+    $("#lookupWord").disabled=false;
+  }
+}
+
+function resourcesPage(){
+  const resources=[
+    ["Open educational videos","Video lessons and listening practice","https://www.youtube.com/"],
+    ["Forvo","Community-recorded word pronunciations","https://forvo.com/"],
+    ["Wiktionary","Open dictionary and language reference","https://www.wiktionary.org/"],
+    ["Language Transfer","Free audio-first language courses","https://www.languagetransfer.org/"],
+    ["BBC Languages archive","Language-learning reference materials","https://www.bbc.co.uk/languages/index.shtml"],
+    ["Omniglot","Writing systems and language resources","https://www.omniglot.com/"],
+    ["Duolingo Stories","Short stories for language practice","https://stories.duolingo.com/"],
+    ["LingQ","Language learning with real content","https://www.lingq.com/"],
+    ["Memrise","Vocabulary and phrase learning","https://www.memrise.com/"]];
+  
+  shell(`<section class="page container">
+    <div class="page-intro">
+      <p class="eyebrow">LEARN BEYOND THE LESSONS</p>
+      <h1 class="page-title">Learning resources</h1>
+      <p>Explore useful external resources. Polyglobe does not own or host these third-party materials.</p>
+    </div>
+    <div class="grid">${resources.map(r=>
+      `<article class="card resource-card">
+        <div class="lesson-icon">📚</div>
+        <h3>${r[0]}</h3>
+        <p>${r[1]}</p>
+        <a href="${r[2]}" target="_blank" rel="noopener noreferrer">Visit resource ↗</a>
+      </article>`).join("")}
+    </div>
+</section>`)}
+
+function progressPage(){
+  const done=state.progress.completed.length;
+  const course=courseQuestionProgress();
+  const l=selectedLanguage();
+  
+  shell(`<section class="page container">
+    <div class="page-intro">
+      <p class="eyebrow">YOUR LEARNING PROFILE</p>
+      <h1 class="page-title">My progress</h1>
+      <p>Track your completed lessons and keep building a consistent habit.</p>
+    </div>
+    <div class="stats">
+      <article class="card">
+        <p class="muted">Lessons completed</p>
+        <strong>${done}</strong>
+        <p>out of ${sampleLessons.length}</p>
+      </article>
+      <article class="card">
+        <p class="muted">Current language</p>
+        <strong>${l.flag}</strong>
+        <p>${l.name}</p>
+      </article>
+      <article class="card">
+        <p class="muted">Learning streak</p>
+        <strong>${state.progress.streak||0}</strong>
+        <p>days recorded</p>
+      </article>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Course progress</h3>
+      <p>${Math.round(course.percent)}% complete · ${course.answered} of ${course.total} questions answered</p>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${course.percent}%"></div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:18px" id="continueProgress">Continue learning</button>
+    </div>
+  </section>`);
+  
+$("#continueProgress").onclick=()=>setRoute("learn")}
+
+function speak(text,lang){
+  if(!("speechSynthesis"in window)){
+    alert("Speech synthesis is not supported in this browser.");
+  return}
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=({fil:"fil-PH",zh:"zh-CN",ja:"ja-JP",ko:"ko-KR",ar:"ar-SA",es:"es-ES",fr:"fr-FR",de:"de-DE",it:"it-IT",pt:"pt-PT",ru:"ru-RU",th:"th-TH",vi:"vi-VN"})[lang]||lang;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utterance)}
+
+function render(){
+  resetDailyProgress();
+  switch(route()){
+    case"languages":languagesPage();
+    break;
+    case"learn":learnPage();
+    break;
+    case"dictionary":dictionaryPage();
+    break;
+    case"resources":resourcesPage();
+    break;
+    case"progress":progressPage();
+    break;
+    default:home()
+  }
+}
+
+function resetDailyProgress(){
+  const now=new Date();
+  const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+  if(state.progress.learningDay!==today||state.progress.questionSetVersion!==2){
+    state.progress.learningDay=today;
+    state.progress.questionSetVersion=2;
+    state.progress.completed=[];
+    state.progress.questionIndex={};
+    persist();
+    return true;
+  }
+  return false;
+}
+
+async function persist(){localStorage.setItem("polyglobe-progress",JSON.stringify(state.progress))}
+async function refreshUser(user){
+  state.user=user||null;
+  $("#authActions").classList.toggle("hidden",!!user);
+  $("#userMenu").classList.toggle("hidden",!user);
+  $("#userLabel").textContent=user?.username||user?.email||"";
+  render();
+}
+
+function showAuth(mode){
+  state.authMode=mode;
+  $("#authContainer").classList.toggle("active",mode==="signup");
+  $("#loginMessage").textContent="";
+  $("#registerMessage").textContent="";
+  $("#authLoginForm").reset();
+  $("#authRegisterForm").reset();
+  $("#authDialog").showModal();
+}
+
+function closeAuth(){
+  $("#authDialog").close();
+}
+
+$("#loginBtn").onclick=()=>showAuth("login");
+$("#signupBtn").onclick=()=>showAuth("signup");
+$("#showRegister").onclick=()=>showAuth("signup");
+$("#showLogin").onclick=()=>showAuth("login");
+
+// Keep the authentication screen visible until a user signs in.
+$("#closeAuth").style.display="none";
+$("#authDialog").addEventListener("cancel", e=>e.preventDefault());
+$("#authDialog").addEventListener("click", e=>{
+ 
+  // Do not allow clicking the backdrop to dismiss the required login screen.
+  if(e.target === $("#authDialog") && !state.user) e.preventDefault();
+});
+
+$("#forgotPassword").onclick=()=>{
+  alert("For password assistance, please contact the website administrator.");
+};
+
+$("#authRegisterForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const username=$("#registerUsername").value.trim();
+  const email=$("#registerEmail").value.trim().toLowerCase();
+  const password=$("#registerPassword").value;
+  const confirmPassword=$("#confirmPassword").value;
+  const message=$("#registerMessage");
+  message.style.color="#c12b35";
+  message.textContent="";
+
+  if(username.length<3){
+    message.textContent="Username must have at least 3 characters.";
+    return;
+  }
+  if(password.length<8){
+    message.textContent="Password must have at least 8 characters.";
+    return;
+  }
+  if(password!==confirmPassword){
+    message.textContent="Passwords do not match.";
+    return;
+  }
+
+  try{
+    const accounts=getAccounts();
+    const duplicate=accounts.some(a=>
+      (a.email||"").toLowerCase()===email ||
+      (a.username||"").toLowerCase()===username.toLowerCase()
+    );
+    if(duplicate){
+      message.textContent="That username or email is already registered.";
+      return;
+    }
+
+    const account={username,email,password};
+    accounts.push(account);
+    saveAccounts(accounts);
+    message.style.color="var(--green)";
+    message.textContent="Registration successful! Please log in.";
+
+    setTimeout(()=>{
+      showAuth("login");
+      $("#loginIdentifier").value=account.username||account.email;
+      $("#loginMessage").style.color="var(--green)";
+      $("#loginMessage").textContent="Account created. Please log in.";
+    },700);
+  }catch(err){
+    message.textContent="Unable to save your account. Please try again.";
+  }
+});
+
+$("#authLoginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const identifier=$("#loginIdentifier").value.trim().toLowerCase();
+  const password=$("#loginPassword").value;
+  const message=$("#loginMessage");
+  message.style.color="#c12b35";
+  message.textContent="";
+
+  try{
+    const accounts=getAccounts();
+    const account=accounts.find(a=>
+      a.password===password &&
+      ((a.email||"").toLowerCase()===identifier ||
+       (a.username||"").toLowerCase()===identifier)
+    );
+    if(!account){
+      message.textContent="Incorrect email/username or password.";
+      return;
+    }
+
+    message.style.color="var(--green)";
+    message.textContent="Login successful! Welcome back.";
+    const user={username:account.username||"",email:account.email||identifier};
+    sessionStorage.setItem("polyglobe-user",JSON.stringify(user));
+    setTimeout(async()=>{
+      await refreshUser(user);
+      closeAuth();
+    },500);
+  }catch(err){
+    message.textContent="Unable to log in. Please try again.";
+  }
+});
+
+$("#logoutBtn").onclick=()=>{
+  sessionStorage.removeItem("polyglobe-user");
+  refreshUser(null);
+  showAuth("login");
+};
+
+$("#mobileMenu").onclick=()=>$("#mainNav").classList.toggle("open");
+window.addEventListener("hashchange",render);
+
+const localProgress = localStorage.getItem("polyglobe-progress");
+if(localProgress){
+  try{state.progress={...state.progress,...JSON.parse(localProgress)}}catch{}}
+
+  let savedUser=null;
+try{savedUser=JSON.parse(sessionStorage.getItem("polyglobe-user")||"null")}catch{}
+
+if(savedUser){
+  refreshUser(savedUser);
+}else{
+
+  refreshUser(null);
+  showAuth("login");
+}
+
+  </script>
+</body>
+</html>
